@@ -6,6 +6,22 @@
     }
   },
   "packages": {
+    "@npm/papaparse": {
+      "description": "Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Converts CSV to JSON and JSON to CSV.",
+      "license": "MIT",
+      "name": "@npm/papaparse",
+      "org": "npm",
+      "owner": "imstevetran",
+      "portedFrom": {
+        "npm": "papaparse",
+        "repository": "git+https://github.com/mholt/PapaParse.git",
+        "version": "5.7.2"
+      },
+      "repository": "git+https://github.com/mholt/PapaParse.git",
+      "versions": [
+        "5.7.2"
+      ]
+    },
     "@npm/nanoid": {
       "description": "A tiny (117 bytes), secure URL-friendly unique string ID generator",
       "license": "MIT",
@@ -38,22 +54,6 @@
         "18.4.5"
       ]
     },
-    "@npm/papaparse": {
-      "description": "Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Converts CSV to JSON and JSON to CSV.",
-      "license": "MIT",
-      "name": "@npm/papaparse",
-      "org": "npm",
-      "owner": "imstevetran",
-      "portedFrom": {
-        "npm": "papaparse",
-        "repository": "git+https://github.com/mholt/PapaParse.git",
-        "version": "5.7.2"
-      },
-      "repository": "git+https://github.com/mholt/PapaParse.git",
-      "versions": [
-        "5.7.2"
-      ]
-    },
     "@npm/date-fns": {
       "description": "Modern JavaScript date utility library",
       "license": "MIT",
@@ -68,6 +68,22 @@
       "repository": "https://github.com/date-fns/date-fns",
       "versions": [
         "4.4.0"
+      ]
+    },
+    "@npm/semver": {
+      "description": "The semantic version parser used by npm.",
+      "license": "ISC",
+      "name": "@npm/semver",
+      "org": "npm",
+      "owner": "imstevetran",
+      "portedFrom": {
+        "npm": "semver",
+        "repository": "git+https://github.com/npm/node-semver.git",
+        "version": "7.8.6"
+      },
+      "repository": "git+https://github.com/npm/node-semver.git",
+      "versions": [
+        "7.8.6"
       ]
     },
     "@npm/classnames": {
