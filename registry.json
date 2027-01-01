@@ -6,6 +6,22 @@
     }
   },
   "packages": {
+    "@npm/semver": {
+      "description": "The semantic version parser used by npm.",
+      "license": "ISC",
+      "name": "@npm/semver",
+      "org": "npm",
+      "owner": "imstevetran",
+      "portedFrom": {
+        "npm": "semver",
+        "repository": "git+https://github.com/npm/node-semver.git",
+        "version": "7.8.6"
+      },
+      "repository": "git+https://github.com/npm/node-semver.git",
+      "versions": [
+        "7.8.6"
+      ]
+    },
     "@npm/classnames": {
       "description": "A simple utility for conditionally joining classNames together",
       "license": "MIT",
