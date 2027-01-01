@@ -6,6 +6,22 @@
     }
   },
   "packages": {
+    "@npm/papaparse": {
+      "description": "Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Converts CSV to JSON and JSON to CSV.",
+      "license": "MIT",
+      "name": "@npm/papaparse",
+      "org": "npm",
+      "owner": "imstevetran",
+      "portedFrom": {
+        "npm": "papaparse",
+        "repository": "git+https://github.com/mholt/PapaParse.git",
+        "version": "5.7.2"
+      },
+      "repository": "git+https://github.com/mholt/PapaParse.git",
+      "versions": [
+        "5.7.2"
+      ]
+    },
     "@npm/classnames": {
       "description": "A simple utility for conditionally joining classNames together",
       "license": "MIT",
