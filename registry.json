@@ -6,6 +6,22 @@
     }
   },
   "packages": {
+    "@npm/date-fns": {
+      "description": "Modern JavaScript date utility library",
+      "license": "MIT",
+      "name": "@npm/date-fns",
+      "org": "npm",
+      "owner": "imstevetran",
+      "portedFrom": {
+        "npm": "date-fns",
+        "repository": "https://github.com/date-fns/date-fns",
+        "version": "4.4.0"
+      },
+      "repository": "https://github.com/date-fns/date-fns",
+      "versions": [
+        "4.4.0"
+      ]
+    },
     "@npm/classnames": {
       "description": "A simple utility for conditionally joining classNames together",
       "license": "MIT",
