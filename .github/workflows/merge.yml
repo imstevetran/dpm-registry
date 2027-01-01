@@ -2,8 +2,8 @@
 #
 # This runs from the registry's own main branch (workflow_run), never from a
 # pull request, and it never runs a package's code: it reviews the pull
-# request's files with `elysium registry review` (no --run-tests), built from
-# Elysium's main branch. It merges only when that review says "merge" and the
+# request's files with `damn registry review` (no --run-tests), built from
+# Damn's main branch. It merges only when that review says "merge" and the
 # Review run (the package's tests) passed. Values from the pull request reach
 # commands only through environment variables, never through ${{ }} in a
 # script, and the token is given only to the steps that need it.
@@ -52,32 +52,32 @@ jobs:
           test "$(git rev-parse pull)" = "$HEAD_SHA"
           git worktree add --quiet --detach "$RUNNER_TEMP/pull" pull
 
-      - name: Which Elysium
+      - name: Which Damn
         if: steps.pr.outputs.number
-        id: elysium
-        run: echo "sha=$(git ls-remote https://github.com/imstevetran/elysium.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+        id: damn
+        run: echo "sha=$(git ls-remote https://github.com/imstevetran/damn.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@v4
         if: steps.pr.outputs.number
         id: cache
         with:
-          path: ~/.cargo/bin/elysium
-          key: elysium-merge-${{ runner.os }}-${{ steps.elysium.outputs.sha }}
+          path: ~/.cargo/bin/damn
+          key: damn-merge-${{ runner.os }}-${{ steps.damn.outputs.sha }}
 
-      - name: Build Elysium
+      - name: Build Damn
         if: steps.pr.outputs.number && steps.cache.outputs.cache-hit != 'true'
         env:
-          REV: ${{ steps.elysium.outputs.sha }}
+          REV: ${{ steps.damn.outputs.sha }}
         run: |
           sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
-          cargo install --locked --git https://github.com/imstevetran/elysium.git --rev "$REV" elysium
+          cargo install --locked --git https://github.com/imstevetran/damn.git --rev "$REV" damn
 
       - name: Review (without running its code)
         if: steps.pr.outputs.number
         env:
           AUTHOR: ${{ steps.pr.outputs.author }}
         run: |
-          elysium registry review "$RUNNER_TEMP/pull" --base origin/main --author "$AUTHOR" \
+          damn registry review "$RUNNER_TEMP/pull" --base origin/main --author "$AUTHOR" \
             --json "$RUNNER_TEMP/review.json" --markdown "$RUNNER_TEMP/review.md" || true
           test -s "$RUNNER_TEMP/review.json"
 
@@ -116,7 +116,7 @@ jobs:
           label=$(jq -r .head.label "$RUNNER_TEMP/pr.json")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config merge.registry.driver "elysium registry merge-index %O %A %B"
+          git config merge.registry.driver "damn registry merge-index %O %A %B"
           echo "registry.json merge=registry" >> .git/info/attributes
           auth="http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           # Several merges at once: when main moved on, merge onto the new main and push again.

@@ -32,30 +32,30 @@ jobs:
         with:
           node-version: 22
 
-      - name: Which Elysium
-        id: elysium
-        run: echo "sha=$(git ls-remote https://github.com/imstevetran/elysium.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+      - name: Which Damn
+        id: damn
+        run: echo "sha=$(git ls-remote https://github.com/imstevetran/damn.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
 
       # A pull request's cache is its own: nothing here reaches the Merge job's.
       - uses: actions/cache@v4
         id: cache
         with:
-          path: ~/.cargo/bin/elysium
-          key: elysium-${{ runner.os }}-${{ steps.elysium.outputs.sha }}
+          path: ~/.cargo/bin/damn
+          key: damn-${{ runner.os }}-${{ steps.damn.outputs.sha }}
 
-      - name: Build Elysium
+      - name: Build Damn
         if: steps.cache.outputs.cache-hit != 'true'
         env:
-          REV: ${{ steps.elysium.outputs.sha }}
+          REV: ${{ steps.damn.outputs.sha }}
         run: |
           sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
-          cargo install --locked --git https://github.com/imstevetran/elysium.git --rev "$REV" elysium
+          cargo install --locked --git https://github.com/imstevetran/damn.git --rev "$REV" damn
 
       - name: Review, running its tests
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
           BASE: origin/${{ github.event.pull_request.base.ref }}
-        run: elysium registry review . --base "$BASE" --author "$AUTHOR" --run-tests --markdown "$RUNNER_TEMP/review.md"
+        run: damn registry review . --base "$BASE" --author "$AUTHOR" --run-tests --markdown "$RUNNER_TEMP/review.md"
 
       - name: Summary
         if: always()
